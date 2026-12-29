@@ -1,0 +1,6 @@
+{
+  "name": "Inspetor de Disco",
+  "description": "Analisador de armazenamento Android nativo 100% offline e somente leitura em Português do Brasil, com árvore de pastas, categorias, maiores arquivos, duplicados por SHA-256, recentes, itens vazios e uso por aplicativos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
