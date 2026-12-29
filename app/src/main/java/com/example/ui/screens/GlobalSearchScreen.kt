@@ -213,27 +213,30 @@ fun GlobalSearchScreen(
             scanResult == null -> {
                 EmptyStatePanel(
                     icon = Icons.Outlined.Search,
-                    title = "Índice ainda não disponível",
-                    subtitle = "Aguarde a conclusão da varredura para pesquisar instantaneamente em todo o armazenamento."
+                    title = stringResource(R.string.global_search_no_index_title),
+                    subtitle = stringResource(R.string.global_search_no_index_desc)
                 )
             }
 
             trimmed.isEmpty() -> {
                 EmptyStatePanel(
                     icon = Icons.Outlined.Search,
-                    title = "Busca instantânea em memória",
-                    subtitle = "Digite o nome de qualquer pasta ou arquivo entre os ${Formatters.formatInteger(scanResult.allFiles.size)} arquivos indexados em RAM."
+                    title = stringResource(R.string.global_search_prompt_title),
+                    subtitle = stringResource(
+                        R.string.global_search_prompt_desc,
+                        Formatters.formatInteger(scanResult.allFiles.size)
+                    )
                 )
             }
 
             matchingFolders.isEmpty() && matchingFiles.isEmpty() -> {
                 EmptyStatePanel(
                     icon = Icons.Outlined.SearchOff,
-                    title = "Nenhum resultado para \"$trimmed\"",
+                    title = stringResource(R.string.global_search_no_results_title, trimmed),
                     subtitle = if (hideHiddenFiles) {
-                        "Tente outro termo ou desative o filtro de arquivos ocultos."
+                        stringResource(R.string.global_search_no_results_hidden_desc)
                     } else {
-                        "Tente buscar por parte do nome ou extensão do arquivo."
+                        stringResource(R.string.global_search_no_results_desc)
                     }
                 )
             }
@@ -249,7 +252,7 @@ fun GlobalSearchScreen(
                     if (matchingFolders.isNotEmpty()) {
                         item(key = "search_folders_header") {
                             SearchSectionHeader(
-                                title = "Pastas",
+                                title = stringResource(R.string.global_search_scope_folders),
                                 count = matchingFolders.size
                             )
                         }
@@ -319,7 +322,7 @@ fun GlobalSearchScreen(
                     if (matchingFiles.isNotEmpty()) {
                         item(key = "search_files_header") {
                             SearchSectionHeader(
-                                title = "Arquivos",
+                                title = stringResource(R.string.global_search_scope_files),
                                 count = matchingFiles.size
                             )
                         }

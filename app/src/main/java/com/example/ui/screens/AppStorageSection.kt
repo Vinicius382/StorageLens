@@ -136,7 +136,7 @@ fun AppStorageSection(
             ) {
                 CircularProgressIndicator(strokeWidth = 3.dp)
                 Text(
-                    text = "Consultando StorageStatsManager…",
+                    text = stringResource(R.string.apps_loading_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -148,8 +148,8 @@ fun AppStorageSection(
     if (entries.isEmpty()) {
         EmptyStatePanel(
             icon = Icons.Outlined.Apps,
-            title = "Nenhum aplicativo retornado",
-            subtitle = "Toque em atualizar ou verifique se o acesso de uso foi mantido ativo nas configurações.",
+            title = stringResource(R.string.apps_empty_title),
+            subtitle = stringResource(R.string.apps_empty_desc),
             modifier = modifier
         )
         return
@@ -182,7 +182,7 @@ fun AppStorageSection(
                     ) {
                         Column {
                             Text(
-                                text = "${entries.size} aplicativos analisados",
+                                text = stringResource(R.string.module_apps_analyzed_count, entries.size),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )

@@ -1,6 +1,6 @@
 {
-  "name": "Inspetor de Disco",
-  "description": "Analisador de armazenamento Android nativo 100% offline e somente leitura em Português do Brasil, com árvore de pastas, categorias, maiores arquivos, duplicados por SHA-256, recentes, itens vazios e uso por aplicativos.",
+  "name": "Storage Lens",
+  "description": "100% offline, read-only native Android storage analyzer (PT-BR & EN) with hierarchical folder proportions, categories, largest files, 3-stage SHA-256 duplicates, recents, empty items, treemap view, global search, and app storage breakdown.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

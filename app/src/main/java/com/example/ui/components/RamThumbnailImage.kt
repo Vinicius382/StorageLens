@@ -61,7 +61,7 @@ fun RamImageThumbnail(
         } else {
             Icon(
                 imageVector = categoryIcon(entry.category),
-                contentDescription = entry.category.displayName,
+                contentDescription = androidx.compose.ui.res.stringResource(entry.category.labelRes),
                 tint = catColor,
                 modifier = Modifier.size(fallbackIconSize)
             )

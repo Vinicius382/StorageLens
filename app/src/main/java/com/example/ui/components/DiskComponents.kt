@@ -56,6 +56,7 @@ import com.example.domain.model.FileEntry
 import com.example.domain.model.ScanPhase
 import com.example.domain.model.ScanProgress
 import com.example.domain.util.Formatters
+import com.example.domain.util.formatDateTimeLocalized
 import com.example.ui.theme.LocalCategoryPalette
 import com.example.ui.theme.MonoMetricMediumStyle
 import com.example.ui.theme.MonoMetricSmallStyle
@@ -264,7 +265,11 @@ fun ScanProgressCard(
                     if (progress.phase != ScanPhase.SCANNING_FILES && progress.candidatesTotal > 0) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "${Formatters.formatInteger(progress.candidatesProcessed)} / ${Formatters.formatInteger(progress.candidatesTotal)} candidatos",
+                            text = stringResource(
+                                R.string.scan_candidates_progress,
+                                Formatters.formatInteger(progress.candidatesProcessed),
+                                Formatters.formatInteger(progress.candidatesTotal)
+                            ),
                             style = MonoMetricSmallStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -390,7 +395,7 @@ fun FileListRow(
             ) {
                 Icon(
                     imageVector = categoryIcon(entry.category),
-                    contentDescription = entry.category.displayName,
+                    contentDescription = stringResource(entry.category.labelRes),
                     tint = catColor,
                     modifier = Modifier.size(20.dp)
                 )
@@ -417,7 +422,7 @@ fun FileListRow(
                 }
                 if (showModifiedDate) {
                     Text(
-                        text = Formatters.formatDateTime(entry.lastModifiedMillis),
+                        text = formatDateTimeLocalized(entry.lastModifiedMillis),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1

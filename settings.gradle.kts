@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Inspetor de Disco"
+rootProject.name = "Storage Lens"
 
 include(":app")

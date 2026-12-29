@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -192,8 +193,8 @@ private fun LargestFilesSection(
     if (scanResult == null) {
         EmptyStatePanel(
             icon = Icons.Outlined.Storage,
-            title = "Aguardando dados da varredura",
-            subtitle = "Os maiores arquivos serão exibidos assim que a varredura concluir."
+            title = stringResource(R.string.waiting_scan_title),
+            subtitle = stringResource(R.string.waiting_scan_largest_desc)
         )
         return
     }
@@ -279,12 +280,16 @@ private fun LargestFilesSection(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "${Formatters.formatInteger(filteredFiles.size)} arquivos",
+                text = pluralStringResource(
+                    R.plurals.count_files,
+                    filteredFiles.size,
+                    Formatters.formatInteger(filteredFiles.size)
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "Total: ${Formatters.formatBytes(realTotalBytes)}",
+                text = stringResource(R.string.total_label_value, Formatters.formatBytes(realTotalBytes)),
                 style = MonoMetricSmallStyle,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -295,8 +300,8 @@ private fun LargestFilesSection(
         if (filteredFiles.isEmpty()) {
             EmptyStatePanel(
                 icon = Icons.Outlined.InsertDriveFile,
-                title = "Nenhum arquivo neste filtro",
-                subtitle = "Nenhum arquivo excede o limite selecionado no armazenamento interno."
+                title = stringResource(R.string.largest_empty_title),
+                subtitle = stringResource(R.string.largest_empty_desc)
             )
         } else {
             MultiModeFileCollection(
@@ -414,8 +419,8 @@ private fun DuplicatesSection(
     if (scanResult == null) {
         EmptyStatePanel(
             icon = Icons.Outlined.ContentCopy,
-            title = "Aguardando verificação de duplicados",
-            subtitle = "A detecção em 3 etapas com SHA-256 é executada automaticamente ao final da varredura."
+            title = stringResource(R.string.waiting_scan_title),
+            subtitle = stringResource(R.string.waiting_scan_duplicates_desc)
         )
         return
     }
@@ -457,7 +462,11 @@ private fun DuplicatesSection(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "${scanResult.duplicateGroups.size} grupos • $totalExtraCopies cópias excedentes confirmadas por SHA-256",
+                        text = stringResource(
+                            R.string.duplicates_summary_detail,
+                            scanResult.duplicateGroups.size,
+                            totalExtraCopies
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -503,7 +512,7 @@ private fun DuplicateGroupCard(
                 ) {
                     Icon(
                         imageVector = categoryIcon(firstFile.category),
-                        contentDescription = firstFile.category.displayName,
+                        contentDescription = stringResource(firstFile.category.labelRes),
                         tint = catColor,
                         modifier = Modifier.size(19.dp)
                     )
@@ -517,7 +526,11 @@ private fun DuplicateGroupCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${group.files.size} cópias • ${Formatters.formatBytes(group.fileSizeBytes)} cada",
+                        text = stringResource(
+                            R.string.duplicates_group_copies,
+                            group.files.size,
+                            Formatters.formatBytes(group.fileSizeBytes)
+                        ),
                         style = MonoMetricSmallStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -592,8 +605,8 @@ private fun RecentsAndEmptySection(
     if (scanResult == null) {
         EmptyStatePanel(
             icon = Icons.Outlined.History,
-            title = "Aguardando dados da varredura",
-            subtitle = "Arquivos recentes, pastas vazias e arquivos de 0 bytes aparecerão aqui."
+            title = stringResource(R.string.waiting_scan_title),
+            subtitle = stringResource(R.string.waiting_scan_recents_desc)
         )
         return
     }
@@ -694,7 +707,10 @@ private fun RecentsAndEmptySection(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "${Formatters.formatInteger(visibleRecents.size)} arquivos modificados",
+                    text = stringResource(
+                        R.string.recents_modified_count,
+                        Formatters.formatInteger(visibleRecents.size)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -710,8 +726,8 @@ private fun RecentsAndEmptySection(
             if (visibleRecents.isEmpty()) {
                 EmptyStatePanel(
                     icon = Icons.Outlined.History,
-                    title = "Nenhum arquivo recente",
-                    subtitle = "Nenhum arquivo visível foi modificado nos últimos ${recentWindow.days} dias."
+                    title = stringResource(R.string.recents_empty_title),
+                    subtitle = stringResource(R.string.recents_empty_desc, recentWindow.days)
                 )
             } else {
                 MultiModeFileCollection(
@@ -757,8 +773,8 @@ private fun EmptyItemsInspectionList(
     if (emptyFolders.isEmpty() && zeroByteFiles.isEmpty()) {
         EmptyStatePanel(
             icon = Icons.Outlined.CheckCircle,
-            title = "Nenhum item vazio encontrado",
-            subtitle = "Não foram encontradas pastas vazias nem arquivos de 0 bytes."
+            title = stringResource(R.string.empty_items_none_title),
+            subtitle = stringResource(R.string.empty_items_none_desc)
         )
         return
     }
@@ -781,7 +797,7 @@ private fun EmptyItemsInspectionList(
         if (emptyFolders.isEmpty()) {
             item(key = "no_empty_folders") {
                 Text(
-                    text = "Nenhuma pasta vazia encontrada.",
+                    text = stringResource(R.string.empty_folders_none),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -829,7 +845,7 @@ private fun EmptyItemsInspectionList(
                         )
                     }
                     Text(
-                        text = "0 itens",
+                        text = stringResource(R.string.zero_items_label),
                         style = MonoMetricSmallStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -851,7 +867,7 @@ private fun EmptyItemsInspectionList(
         if (zeroByteFiles.isEmpty()) {
             item(key = "no_zero_byte_files") {
                 Text(
-                    text = "Nenhum arquivo de 0 bytes encontrado.",
+                    text = stringResource(R.string.zero_byte_files_none),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)

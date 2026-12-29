@@ -50,6 +50,7 @@ import com.example.domain.model.FolderNode
 import com.example.domain.model.InspectableItem
 import com.example.domain.model.isHiddenName
 import com.example.domain.util.Formatters
+import com.example.domain.util.formatFolderCountsLocalized
 import com.example.ui.components.CompactFileRow
 import com.example.ui.components.CompactFolderRow
 import com.example.ui.components.EmptyStatePanel
@@ -95,8 +96,8 @@ fun FolderExplorerScreen(
     if (scanResult == null || currentFolder == null) {
         EmptyStatePanel(
             icon = Icons.Outlined.FolderOpen,
-            title = "Aguardando dados da varredura",
-            subtitle = "Assim que o mapeamento terminar, a árvore hierárquica de pastas aparecerá aqui.",
+            title = stringResource(R.string.waiting_scan_title),
+            subtitle = stringResource(R.string.waiting_scan_folders_desc),
             modifier = modifier
         )
         return
@@ -176,8 +177,13 @@ fun FolderExplorerScreen(
                                 .padding(horizontal = 8.dp),
                             contentAlignment = Alignment.Center
                         ) {
+                            val crumbLabel = if (node.relativePath.isEmpty()) {
+                                stringResource(R.string.dashboard_storage_title)
+                            } else {
+                                node.name
+                            }
                             Text(
-                                text = node.name,
+                                text = crumbLabel,
                                 style = if (isCurrent) {
                                     MaterialTheme.typography.titleSmall
                                 } else {
@@ -223,7 +229,7 @@ fun FolderExplorerScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = Formatters.formatFolderCounts(
+                    text = formatFolderCountsLocalized(
                         subfolders = currentFolder.totalSubfolderCount,
                         files = currentFolder.totalFileCount
                     ),
@@ -268,11 +274,15 @@ fun FolderExplorerScreen(
         if (visibleFolders.isEmpty() && visibleFiles.isEmpty()) {
             EmptyStatePanel(
                 icon = Icons.Outlined.FolderOpen,
-                title = if (hiddenChildrenCount > 0) "Apenas itens ocultos nesta pasta" else "Pasta vazia",
-                subtitle = if (hiddenChildrenCount > 0) {
-                    "Toque em Exibir acima para inspecionar os $hiddenChildrenCount itens iniciados por ponto."
+                title = if (hiddenChildrenCount > 0) {
+                    stringResource(R.string.folder_only_hidden_title)
                 } else {
-                    "Nenhum arquivo ou subpasta acessível foi encontrado neste diretório."
+                    stringResource(R.string.folder_empty_title)
+                },
+                subtitle = if (hiddenChildrenCount > 0) {
+                    stringResource(R.string.folder_only_hidden_desc, hiddenChildrenCount)
+                } else {
+                    stringResource(R.string.folder_empty_desc)
                 }
             )
         } else {
@@ -417,8 +427,8 @@ fun FolderExplorerScreen(
                     if (treemapEntries.none { it.sizeBytes > 0L }) {
                         EmptyStatePanel(
                             icon = Icons.Outlined.FolderOpen,
-                            title = "Itens com 0 bytes",
-                            subtitle = "Os itens visíveis nesta pasta possuem 0 bytes. Alterne para Lista para inspecioná-los."
+                            title = stringResource(R.string.treemap_zero_bytes_title),
+                            subtitle = stringResource(R.string.treemap_zero_bytes_desc)
                         )
                     } else {
                         SquarifiedTreemapView(
@@ -481,7 +491,7 @@ private fun FolderHierarchyRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = Formatters.formatFolderCounts(
+                    text = formatFolderCountsLocalized(
                         subfolders = folder.totalSubfolderCount,
                         files = folder.totalFileCount
                     ),

@@ -40,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.InspectableItem
 import com.example.domain.util.Formatters
+import com.example.domain.util.formatDateTimeLocalized
+import com.example.domain.util.formatExactBytesLocalized
+import com.example.domain.util.formatFolderCountsLocalized
 import com.example.ui.theme.LocalCategoryPalette
 import com.example.ui.theme.MonoMetricMediumStyle
 import com.example.ui.theme.MonoMetricSmallStyle
@@ -99,9 +102,17 @@ fun ItemDetailsBottomSheet(
                     )
                 }
 
+                val displayTitle = when (item) {
+                    is InspectableItem.FolderItem -> if (item.node.relativePath.isEmpty()) {
+                        stringResource(R.string.dashboard_storage_title)
+                    } else {
+                        item.name
+                    }
+                    is InspectableItem.FileItem -> item.name
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = item.name,
+                        text = displayTitle,
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
@@ -161,13 +172,13 @@ fun ItemDetailsBottomSheet(
                 DetailRow(
                     label = stringResource(R.string.details_label_size),
                     primaryValue = Formatters.formatBytes(item.sizeBytes),
-                    secondaryValue = Formatters.formatExactBytes(item.sizeBytes),
+                    secondaryValue = formatExactBytesLocalized(item.sizeBytes),
                     useMono = true
                 )
 
                 DetailRow(
                     label = stringResource(R.string.details_label_modified),
-                    primaryValue = Formatters.formatDateTime(item.lastModifiedMillis),
+                    primaryValue = formatDateTimeLocalized(item.lastModifiedMillis),
                     useMono = true
                 )
 
@@ -180,7 +191,7 @@ fun ItemDetailsBottomSheet(
                         }
                         DetailRow(
                             label = stringResource(R.string.details_label_type),
-                            primaryValue = "${item.entry.category.displayName} ($extText)",
+                            primaryValue = "${stringResource(item.entry.category.labelRes)} ($extText)",
                             useMono = false
                         )
                     }
@@ -192,7 +203,7 @@ fun ItemDetailsBottomSheet(
                         )
                         DetailRow(
                             label = stringResource(R.string.details_label_contents),
-                            primaryValue = Formatters.formatFolderCounts(
+                            primaryValue = formatFolderCountsLocalized(
                                 subfolders = item.node.totalSubfolderCount,
                                 files = item.node.totalFileCount
                             ),

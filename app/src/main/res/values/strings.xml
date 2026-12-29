@@ -1,154 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Inspetor de Disco</string>
+    <string name="app_name">Storage Lens</string>
 
-    <!-- Navegação -->
-    <string name="nav_home">Início</string>
-    <string name="nav_folders">Pastas</string>
-    <string name="nav_categories">Categorias</string>
-    <string name="nav_tools">Análises</string>
+    <!-- Language Switcher -->
+    <string name="language_action">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_pt_br">Português (Brasil)</string>
+    <string name="language_en">English</string>
 
-    <!-- Ações globais -->
-    <string name="action_rescan">Reescanear</string>
-    <string name="action_cancel_scan">Cancelar</string>
-    <string name="action_copy_path">Copiar caminho</string>
-    <string name="action_back">Voltar</string>
-    <string name="action_clear_search">Limpar busca</string>
-    <string name="action_details">Detalhes do item</string>
-    <string name="action_open_settings">Conceder acesso</string>
-    <string name="action_grant_usage_access">Liberar acesso de uso</string>
-    <string name="action_refresh_apps">Atualizar aplicativos</string>
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_folders">Folders</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_tools">Tools</string>
 
-    <!-- Badges e status -->
-    <string name="badge_read_only">Somente leitura</string>
+    <!-- Global actions -->
+    <string name="action_rescan">Rescan</string>
+    <string name="action_cancel_scan">Cancel</string>
+    <string name="action_copy_path">Copy path</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_details">Item details</string>
+    <string name="action_open_settings">Grant access</string>
+    <string name="action_grant_usage_access">Allow usage access</string>
+    <string name="action_refresh_apps">Refresh apps</string>
+
+    <!-- Badges & status -->
+    <string name="badge_read_only">Read-only</string>
     <string name="badge_offline">100% offline</string>
-    <string name="snackbar_path_copied">Caminho copiado para a área de transferência</string>
-    <string name="scan_cancelled_banner">Varredura interrompida. Toque em Reescanear para iniciar novamente.</string>
+    <string name="snackbar_path_copied">Path copied to clipboard</string>
+    <string name="clipboard_label_item_path">Item path</string>
+    <string name="scan_cancelled_banner">Scan stopped. Tap Rescan to start again.</string>
+    <string name="date_unavailable">Date unavailable</string>
+    <string name="exact_bytes_format">%1$s bytes</string>
 
-    <!-- Portão de Permissão -->
-    <string name="permission_title">Acesso ao Armazenamento</string>
-    <string name="permission_subtitle">Para mapear pastas, categorias e arquivos duplicados em todo o volume interno, o Android 15 exige a permissão de leitura de todos os arquivos.</string>
-    <string name="permission_guarantee_offline_title">100% Offline e sem rede</string>
-    <string name="permission_guarantee_offline_desc">Este aplicativo não solicita permissão de internet e nunca envia informações para fora do aparelho.</string>
-    <string name="permission_guarantee_readonly_title">Modo estritamente somente leitura</string>
-    <string name="permission_guarantee_readonly_desc">Nenhum arquivo ou pasta é apagado, movido ou alterado. Você apenas inspeciona e copia caminhos.</string>
-    <string name="permission_guarantee_ram_title">Índice somente em memória RAM</string>
-    <string name="permission_guarantee_ram_desc">Nenhum nome ou caminho de arquivo é salvo em banco de dados ou arquivo de registro.</string>
+    <!-- Plurals -->
+    <plurals name="count_folders">
+        <item quantity="one">1 folder</item>
+        <item quantity="other">%1$s folders</item>
+    </plurals>
+    <plurals name="count_files">
+        <item quantity="one">1 file</item>
+        <item quantity="other">%1$s files</item>
+    </plurals>
+    <plurals name="count_items">
+        <item quantity="one">1 item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <plurals name="count_hidden_items">
+        <item quantity="one">1 hidden item</item>
+        <item quantity="other">%1$d hidden items</item>
+    </plurals>
+    <plurals name="count_duplicate_groups">
+        <item quantity="one">1 recoverable group</item>
+        <item quantity="other">%1$d recoverable groups</item>
+    </plurals>
 
-    <!-- Progresso da Varredura -->
-    <string name="scan_phase_files">Varrendo pastas e arquivos…</string>
-    <string name="scan_phase_partial_hash">Comparando assinaturas rápidas (8 KB + 8 KB)…</string>
-    <string name="scan_phase_full_hash">Confirmando duplicados com SHA-256…</string>
-    <string name="scan_files_count_label">Arquivos analisados</string>
-    <string name="scan_bytes_accumulated_label">Tamanho acumulado</string>
-    <string name="scan_current_folder_label">Pasta atual</string>
+    <!-- Permission Gate -->
+    <string name="permission_title">Storage Access</string>
+    <string name="permission_subtitle">To analyze folders, categories, and duplicate files across internal storage, Android 15 requires all-files read access.</string>
+    <string name="permission_guarantee_offline_title">100% Offline &amp; zero network</string>
+    <string name="permission_guarantee_offline_desc">This app declares no internet permission and never sends any data off your device.</string>
+    <string name="permission_guarantee_readonly_title">Strictly read-only mode</string>
+    <string name="permission_guarantee_readonly_desc">No files or folders are ever deleted, moved, or modified. You only inspect and copy paths.</string>
+    <string name="permission_guarantee_ram_title">RAM-only session index</string>
+    <string name="permission_guarantee_ram_desc">No file names or paths are ever written to a database or log file.</string>
+
+    <!-- Scan Progress -->
+    <string name="scan_phase_files">Scanning folders and files…</string>
+    <string name="scan_phase_partial_hash">Comparing fast signatures (8 KB + 8 KB)…</string>
+    <string name="scan_phase_full_hash">Verifying duplicates with SHA-256…</string>
+    <string name="scan_candidates_progress">%1$s / %2$s candidates</string>
+    <string name="scan_files_count_label">Files analyzed</string>
+    <string name="scan_bytes_accumulated_label">Accumulated size</string>
+    <string name="scan_current_folder_label">Current folder</string>
 
     <!-- Dashboard -->
-    <string name="dashboard_storage_title">Armazenamento Interno</string>
-    <string name="dashboard_used">Ocupado</string>
-    <string name="dashboard_free">Livre</string>
+    <string name="dashboard_storage_title">Internal Storage</string>
+    <string name="dashboard_of_total">of %1$s</string>
+    <string name="dashboard_used">Used</string>
+    <string name="dashboard_free">Free</string>
     <string name="dashboard_total">Total</string>
-    <string name="dashboard_modules_title">Módulos de Análise</string>
-    <string name="module_folders_title">Pastas</string>
-    <string name="module_folders_subtitle">Árvore hierárquica com proporção</string>
-    <string name="module_categories_title">Categorias</string>
-    <string name="module_categories_subtitle">Agrupamento por tipo de arquivo</string>
-    <string name="module_largest_title">Maiores Arquivos</string>
-    <string name="module_largest_subtitle">Itens que mais consomem espaço</string>
-    <string name="module_duplicates_title">Duplicados</string>
-    <string name="module_duplicates_subtitle">Cópias idênticas via SHA-256</string>
-    <string name="module_recents_empty_title">Recentes e Vazios</string>
-    <string name="module_recents_empty_subtitle">Últimos dias, pastas vazias e 0 B</string>
-    <string name="module_apps_title">Espaço por Aplicativos</string>
-    <string name="module_apps_subtitle">App, dados e cache (API oficial)</string>
+    <string name="dashboard_modules_title">Analysis Modules</string>
+    <string name="dashboard_system_restricted">System / Restricted</string>
+    <string name="dashboard_system_restricted_note">Includes Android OS, protected partitions, and restricted folders such as /Android/data and /Android/obb.</string>
+    <string name="dashboard_waiting_scan">Waiting for scan</string>
 
-    <!-- Categorias -->
-    <string name="category_images">Imagens</string>
-    <string name="category_videos">Vídeos</string>
-    <string name="category_audio">Áudios</string>
-    <string name="category_documents">Documentos</string>
+    <!-- Dashboard module cards -->
+    <string name="module_folders_title">Folders</string>
+    <string name="module_folders_subtitle">Hierarchical tree with proportions</string>
+    <string name="module_categories_title">Categories</string>
+    <string name="module_categories_subtitle">Grouped by file extension</string>
+    <string name="module_categories_files_in_7">%1$s files in 7 groups</string>
+    <string name="module_categories_7_groups">7 groups by extension</string>
+    <string name="module_largest_title">Largest Files</string>
+    <string name="module_largest_subtitle">Biggest space consumers</string>
+    <string name="module_largest_over_50mb_count">%1$d files &gt; 50 MB</string>
+    <string name="module_largest_default_hint">Top 100 / &gt; 50 MB</string>
+    <string name="module_duplicates_title">Duplicates</string>
+    <string name="module_duplicates_subtitle">Identical copies via SHA-256</string>
+    <string name="module_duplicates_3stage_hint">3-stage verification</string>
+    <string name="module_recents_empty_title">Recents &amp; Empty</string>
+    <string name="module_recents_empty_subtitle">Recent days, empty folders &amp; 0 B</string>
+    <string name="module_recents_empty_summary">%1$d empty items (7 days)</string>
+    <string name="module_recents_empty_hint">Last 7/30 days &amp; 0 B</string>
+    <string name="module_apps_title">App Storage</string>
+    <string name="module_apps_subtitle">App, data &amp; cache (official API)</string>
+    <string name="module_apps_optional">Optional</string>
+    <string name="module_apps_calculating">Calculating…</string>
+    <string name="module_apps_requires_usage">Requires Usage Access</string>
+    <string name="module_apps_analyzed_count">%1$d apps analyzed</string>
+
+    <!-- Categories -->
+    <string name="category_images">Images</string>
+    <string name="category_videos">Videos</string>
+    <string name="category_audio">Audio</string>
+    <string name="category_documents">Documents</string>
     <string name="category_apks">APKs</string>
-    <string name="category_archives">Compactados</string>
-    <string name="category_other">Outros</string>
-    <string name="search_files_placeholder">Buscar por nome do arquivo…</string>
+    <string name="category_archives">Archives</string>
+    <string name="category_other">Other</string>
+    <string name="search_files_placeholder">Search by file name…</string>
+    <string name="other_extensions_title">Extensions in Other</string>
+    <string name="other_extensions_all">All</string>
+    <string name="category_detail_summary">%1$s shown • Real total: %2$s</string>
+    <string name="category_grid_count_percent">%1$s items · %2$s</string>
 
-    <!-- Análises -->
-    <string name="tool_tab_largest">Maiores</string>
-    <string name="tool_tab_duplicates">Duplicados</string>
-    <string name="tool_tab_recents_empty">Recentes e Vazios</string>
-    <string name="tool_tab_apps">Aplicativos</string>
+    <!-- Folders & Empty states -->
+    <string name="waiting_scan_title">Waiting for scan data</string>
+    <string name="waiting_scan_folders_desc">Once scanning completes, the hierarchical folder tree will appear here.</string>
+    <string name="waiting_scan_categories_desc">Files will be grouped automatically by category once the scan completes.</string>
+    <string name="waiting_scan_largest_desc">The largest files will appear here once scanning completes.</string>
+    <string name="waiting_scan_duplicates_desc">3-stage SHA-256 duplicate detection runs automatically at the end of the scan.</string>
+    <string name="waiting_scan_recents_desc">Recent files, empty folders, and 0-byte files will appear here.</string>
+    <string name="folder_empty_title">Empty folder</string>
+    <string name="folder_empty_desc">No accessible files or subfolders were found in this directory.</string>
+    <string name="folder_only_hidden_title">Only hidden items in this folder</string>
+    <string name="folder_only_hidden_desc">Tap Show above to inspect the %1$d dot-prefixed items.</string>
+    <string name="treemap_zero_bytes_title">0-byte items</string>
+    <string name="treemap_zero_bytes_desc">Visible items here are 0 bytes. Switch to List view to inspect them.</string>
+    <string name="category_no_files_title">No files found</string>
+    <string name="category_no_files_search_desc">Try clearing the search query or extension filter in %1$s.</string>
+    <string name="category_no_files_hidden_desc">All files in this category are hidden. Tap Show above to view them.</string>
+    <string name="category_no_files_empty_desc">No files classified under %1$s were found in storage.</string>
 
-    <!-- Maiores Arquivos -->
+    <!-- Tools -->
+    <string name="tool_tab_largest">Largest</string>
+    <string name="tool_tab_duplicates">Duplicates</string>
+    <string name="tool_tab_recents_empty">Recents &amp; Empty</string>
+    <string name="tool_tab_apps">Apps</string>
+
+    <!-- Largest Files -->
     <string name="filter_top_100">Top 100</string>
     <string name="filter_over_50mb">&gt; 50 MB</string>
     <string name="filter_over_100mb">&gt; 100 MB</string>
+    <string name="total_label_value">Total: %1$s</string>
+    <string name="largest_empty_title">No files in this filter</string>
+    <string name="largest_empty_desc">No files exceed the selected size threshold in internal storage.</string>
 
-    <!-- Duplicados -->
-    <string name="duplicates_recoverable_label">Espaço duplicado recuperável</string>
-    <string name="duplicates_empty_title">Nenhum arquivo duplicado encontrado</string>
-    <string name="duplicates_empty_desc">Não foram identificadas cópias idênticas após a verificação em 3 etapas com SHA-256.</string>
+    <!-- Duplicates -->
+    <string name="duplicates_recoverable_label">Recoverable duplicate space</string>
+    <string name="duplicates_summary_detail">%1$d groups • %2$d extra copies verified via SHA-256</string>
+    <string name="duplicates_group_copies">%1$d copies • %2$s each</string>
+    <string name="duplicates_empty_title">No duplicate files found</string>
+    <string name="duplicates_empty_desc">No identical copies were detected after 3-stage SHA-256 verification.</string>
 
-    <!-- Recentes e Vazios -->
-    <string name="subtab_recents">Recentes</string>
-    <string name="subtab_empty_items">Itens Vazios</string>
-    <string name="filter_last_7_days">Últimos 7 dias</string>
-    <string name="filter_last_30_days">Últimos 30 dias</string>
-    <string name="empty_folders_section">Pastas vazias</string>
-    <string name="zero_byte_files_section">Arquivos de 0 bytes</string>
+    <!-- Recents & Empty -->
+    <string name="subtab_recents">Recents</string>
+    <string name="subtab_empty_items">Empty Items</string>
+    <string name="filter_last_7_days">Last 7 days</string>
+    <string name="filter_last_30_days">Last 30 days</string>
+    <string name="recents_modified_count">%1$s modified files</string>
+    <string name="recents_empty_title">No recent files</string>
+    <string name="recents_empty_desc">No visible files were modified in the last %1$d days.</string>
+    <string name="empty_items_none_title">No empty items found</string>
+    <string name="empty_items_none_desc">No empty folders or 0-byte files were found.</string>
+    <string name="empty_folders_section">Empty folders</string>
+    <string name="empty_folders_none">No empty folders found.</string>
+    <string name="zero_byte_files_section">0-byte files</string>
+    <string name="zero_byte_files_none">No 0-byte files found.</string>
+    <string name="zero_items_label">0 items</string>
 
-    <!-- Aplicativos -->
-    <string name="apps_permission_title">Estatísticas de Aplicativos no Android 15</string>
-    <string name="apps_permission_explanation">No Android 15, o sistema bloqueia a leitura direta das pastas /Android/data e /Android/obb por segurança. Para visualizar exatamente quanto cada aplicativo ocupa em App, Dados e Cache, você pode liberar opcionalmente a permissão de Acesso de Uso para a API oficial StorageStatsManager.</string>
+    <!-- Apps -->
+    <string name="apps_permission_title">App Storage Stats on Android 15</string>
+    <string name="apps_permission_explanation">On Android 15, the OS restricts direct access to /Android/data and /Android/obb for security. To inspect exact App, Data, and Cache sizes per app, you may optionally grant Usage Access for the official StorageStatsManager API.</string>
+    <string name="apps_loading_message">Querying StorageStatsManager…</string>
+    <string name="apps_empty_title">No apps returned</string>
+    <string name="apps_empty_desc">Tap refresh or check whether Usage Access is still enabled in system settings.</string>
     <string name="apps_col_app">App</string>
-    <string name="apps_col_data">Dados</string>
+    <string name="apps_col_data">Data</string>
     <string name="apps_col_cache">Cache</string>
 
-    <!-- Detalhes BottomSheet -->
-    <string name="details_sheet_title">Detalhes do Item</string>
-    <string name="details_label_name">Nome</string>
-    <string name="details_label_path">Caminho completo</string>
-    <string name="details_label_size">Tamanho exato</string>
-    <string name="details_label_modified">Última modificação</string>
-    <string name="details_label_type">Tipo / Extensão</string>
-    <string name="details_label_contents">Conteúdo da pasta</string>
-    <string name="details_type_folder">Pasta</string>
-    <string name="details_type_no_extension">Sem extensão</string>
-    <string name="details_readonly_hint">Modo somente leitura ativo. Copie o caminho para localizar este item no seu gerenciador de arquivos.</string>
+    <!-- Details BottomSheet -->
+    <string name="details_sheet_title">Item Details</string>
+    <string name="details_label_name">Name</string>
+    <string name="details_label_path">Full path</string>
+    <string name="details_label_size">Exact size</string>
+    <string name="details_label_modified">Last modified</string>
+    <string name="details_label_type">Type / Extension</string>
+    <string name="details_label_contents">Folder contents</string>
+    <string name="details_type_folder">Folder</string>
+    <string name="details_type_no_extension">No extension</string>
+    <string name="details_readonly_hint">Read-only mode active. Copy the path to locate this item in your preferred file manager.</string>
 
-    <!-- Modos de visualização -->
-    <string name="view_mode_label">Visualização</string>
-    <string name="view_mode_detailed">Lista detalhada</string>
-    <string name="view_mode_compact">Lista compacta</string>
-    <string name="view_mode_grid">Grade</string>
-    <string name="view_mode_treemap">Mapa visual (Treemap)</string>
+    <!-- View Modes -->
+    <string name="view_mode_label">View mode</string>
+    <string name="view_mode_detailed">Detailed list</string>
+    <string name="view_mode_detailed_short">Detailed</string>
+    <string name="view_mode_compact">Compact list</string>
+    <string name="view_mode_compact_short">Compact</string>
+    <string name="view_mode_grid">Grid</string>
+    <string name="view_mode_treemap">Visual map (Treemap)</string>
+    <string name="view_mode_treemap_short">Treemap</string>
 
-    <!-- Ordenação -->
-    <string name="sort_label">Ordenar</string>
-    <string name="sort_size_desc">Maior tamanho</string>
-    <string name="sort_size_asc">Menor tamanho</string>
-    <string name="sort_name_asc">Nome (A–Z)</string>
-    <string name="sort_date_desc">Mais recente</string>
-    <string name="sort_file_count_desc">Mais arquivos</string>
+    <!-- Sorting -->
+    <string name="sort_label">Sort</string>
+    <string name="sort_size_desc">Largest first</string>
+    <string name="sort_size_asc">Smallest first</string>
+    <string name="sort_name_asc">Name (A–Z)</string>
+    <string name="sort_date_desc">Most recent</string>
+    <string name="sort_file_count_desc">Most files</string>
 
-    <!-- Filtro de arquivos ocultos -->
-    <string name="hidden_filter_active">Ocultos filtrados</string>
-    <string name="hidden_filter_showing">Exibindo ocultos</string>
-    <string name="hidden_filter_show_action">Exibir</string>
-    <string name="hidden_filter_hide_action">Ocultar</string>
+    <!-- Hidden Files Filter -->
+    <string name="hidden_filter_active">Hidden filtered</string>
+    <string name="hidden_filter_showing">Showing hidden</string>
+    <string name="hidden_filter_show_action">Show</string>
+    <string name="hidden_filter_hide_action">Hide</string>
+    <string name="hidden_notice_format">%1$s (%2$s kept in total)</string>
 
-    <!-- Sistema / Restrito -->
-    <string name="dashboard_system_restricted">Sistema / Restrito</string>
-    <string name="dashboard_system_restricted_note">Inclui sistema Android, partições protegidas e pastas restritas como /Android/data e /Android/obb.</string>
-
-    <!-- Categoria Outros por extensão -->
-    <string name="other_extensions_title">Extensões em Outros</string>
-    <string name="other_extensions_all">Todas</string>
-
-    <!-- Busca Global -->
-    <string name="global_search_action">Busca global</string>
-    <string name="global_search_placeholder">Buscar arquivos ou pastas em todo o disco…</string>
-    <string name="global_search_scope_all">Tudo</string>
-    <string name="global_search_scope_folders">Pastas</string>
-    <string name="global_search_scope_files">Arquivos</string>
-    <string name="treemap_other_items">Demais itens</string>
+    <!-- Global Search -->
+    <string name="global_search_action">Global search</string>
+    <string name="global_search_placeholder">Search files or folders across storage…</string>
+    <string name="global_search_scope_all">All</string>
+    <string name="global_search_scope_folders">Folders</string>
+    <string name="global_search_scope_files">Files</string>
+    <string name="global_search_no_index_title">Index not ready yet</string>
+    <string name="global_search_no_index_desc">Wait for the scan to finish to search instantly across internal storage.</string>
+    <string name="global_search_prompt_title">Instant in-RAM search</string>
+    <string name="global_search_prompt_desc">Type any folder or file name across %1$s indexed files in memory.</string>
+    <string name="global_search_no_results_title">No results for \"%1$s\"</string>
+    <string name="global_search_no_results_hidden_desc">Try another query or toggle off the hidden files filter.</string>
+    <string name="global_search_no_results_desc">Try searching by part of the file name or extension.</string>
+    <string name="treemap_other_items">Other items</string>
 </resources>

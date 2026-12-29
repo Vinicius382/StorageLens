@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -97,8 +98,8 @@ fun CategoriesScreen(
     if (scanResult == null) {
         EmptyStatePanel(
             icon = Icons.Outlined.Category,
-            title = "Aguardando dados da varredura",
-            subtitle = "Os arquivos serão agrupados automaticamente por categoria assim que o scan concluir.",
+            title = stringResource(R.string.waiting_scan_title),
+            subtitle = stringResource(R.string.waiting_scan_categories_desc),
             modifier = modifier
         )
         return
@@ -153,11 +154,12 @@ private fun CategoryOverview(
     onSelectCategory: (FileCategory) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val sortedCategories = remember(categories, sortOption) {
+    val categoryLabels = categories.associate { it.category to stringResource(it.category.labelRes) }
+    val sortedCategories = remember(categories, sortOption, categoryLabels) {
         when (sortOption) {
             SortOption.SIZE_DESC -> categories.sortedByDescending { it.totalBytes }
             SortOption.SIZE_ASC -> categories.sortedBy { it.totalBytes }
-            SortOption.NAME_ASC -> categories.sortedBy { it.category.displayName.lowercase() }
+            SortOption.NAME_ASC -> categories.sortedBy { (categoryLabels[it.category] ?: "").lowercase() }
             SortOption.DATE_DESC -> categories.sortedByDescending { summary ->
                 summary.files.maxOfOrNull { it.lastModifiedMillis } ?: 0L
             }
@@ -217,9 +219,10 @@ private fun CategoryOverview(
                                             .background(accent.copy(alpha = 0.14f)),
                                         contentAlignment = Alignment.Center
                                     ) {
+                                        val catLabel = stringResource(summary.category.labelRes)
                                         Icon(
                                             imageVector = categoryIcon(summary.category),
-                                            contentDescription = summary.category.displayName,
+                                            contentDescription = catLabel,
                                             tint = accent,
                                             modifier = Modifier.size(21.dp)
                                         )
@@ -227,16 +230,16 @@ private fun CategoryOverview(
 
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = summary.category.displayName,
+                                            text = stringResource(summary.category.labelRes),
                                             style = MaterialTheme.typography.titleMedium,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = if (summary.fileCount == 1) {
-                                                "1 arquivo"
-                                            } else {
-                                                "${Formatters.formatInteger(summary.fileCount)} arquivos"
-                                            },
+                                            text = pluralStringResource(
+                                                R.plurals.count_files,
+                                                summary.fileCount,
+                                                Formatters.formatInteger(summary.fileCount)
+                                            ),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -275,6 +278,7 @@ private fun CategoryOverview(
                 ) {
                     items(sortedCategories, key = { "ccat:${it.category.name}" }) { summary ->
                         val accent = categoryColor(summary.category)
+                        val catLabel = stringResource(summary.category.labelRes)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -286,12 +290,12 @@ private fun CategoryOverview(
                         ) {
                             Icon(
                                 imageVector = categoryIcon(summary.category),
-                                contentDescription = summary.category.displayName,
+                                contentDescription = catLabel,
                                 tint = accent,
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = summary.category.displayName,
+                                text = catLabel,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f)
@@ -320,6 +324,7 @@ private fun CategoryOverview(
                 ) {
                     items(sortedCategories, key = { "gcat:${it.category.name}" }) { summary ->
                         val accent = categoryColor(summary.category)
+                        val catLabel = stringResource(summary.category.labelRes)
                         val fraction = (summary.totalBytes.toFloat() / denom.toFloat()).coerceIn(0f, 1f)
                         NeutralCard(
                             onClick = { onSelectCategory(summary.category) },
@@ -338,14 +343,14 @@ private fun CategoryOverview(
                                 ) {
                                     Icon(
                                         imageVector = categoryIcon(summary.category),
-                                        contentDescription = summary.category.displayName,
+                                        contentDescription = catLabel,
                                         tint = accent,
                                         modifier = Modifier.size(21.dp)
                                     )
                                 }
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        text = summary.category.displayName,
+                                        text = catLabel,
                                         style = MaterialTheme.typography.titleMedium,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
@@ -357,7 +362,11 @@ private fun CategoryOverview(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        text = "${Formatters.formatInteger(summary.fileCount)} itens · ${Formatters.formatPercent(summary.totalBytes, totalScannedBytes)}",
+                                        text = stringResource(
+                                            R.string.category_grid_count_percent,
+                                            Formatters.formatInteger(summary.fileCount),
+                                            Formatters.formatPercent(summary.totalBytes, totalScannedBytes)
+                                        ),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,
@@ -375,7 +384,7 @@ private fun CategoryOverview(
                 val entries = sortedCategories.map { summary ->
                     TreemapEntry(
                         id = "tcat:${summary.category.name}",
-                        label = summary.category.displayName,
+                        label = stringResource(summary.category.labelRes),
                         sizeBytes = summary.totalBytes,
                         color = categoryColor(summary.category),
                         onClick = { onSelectCategory(summary.category) }
@@ -425,8 +434,8 @@ private fun CategoryDetail(
         }
     }
 
-    // Detalhamento de extensões exclusivo dentro da categoria "Outros"
-    val otherExtensionSummaries = remember(category, visibleByHiddenRule) {
+    val noExtensionLabel = stringResource(R.string.details_type_no_extension)
+    val otherExtensionSummaries = remember(category, visibleByHiddenRule, noExtensionLabel) {
         if (category != FileCategory.OTHER) {
             emptyList()
         } else {
@@ -435,7 +444,7 @@ private fun CategoryDetail(
                 .map { (ext, list) ->
                     ExtensionSummary(
                         extensionKey = ext,
-                        displayLabel = if (ext.isBlank()) "Sem extensão" else ".$ext",
+                        displayLabel = if (ext.isBlank()) noExtensionLabel else ".$ext",
                         totalBytes = list.sumOf { it.sizeBytes },
                         fileCount = list.size
                     )
@@ -483,14 +492,19 @@ private fun CategoryDetail(
                     contentDescription = stringResource(R.string.action_back)
                 )
             }
+            val categoryDisplayName = stringResource(category.labelRes)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = category.displayName,
+                    text = categoryDisplayName,
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "${Formatters.formatInteger(filteredFiles.size)} exibidos • Total real: ${Formatters.formatBytes(realCategoryTotalBytes)}",
+                    text = stringResource(
+                        R.string.category_detail_summary,
+                        Formatters.formatInteger(filteredFiles.size),
+                        Formatters.formatBytes(realCategoryTotalBytes)
+                    ),
                     style = MonoMetricSmallStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -581,15 +595,16 @@ private fun CategoryDetail(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         if (filteredFiles.isEmpty()) {
+            val catTitle = stringResource(category.labelRes)
             EmptyStatePanel(
                 icon = Icons.Outlined.SearchOff,
-                title = "Nenhum arquivo encontrado",
+                title = stringResource(R.string.category_no_files_title),
                 subtitle = if (searchQuery.isNotBlank() || selectedOtherExtension != null) {
-                    "Tente limpar a busca ou o filtro de extensão em ${category.displayName}."
+                    stringResource(R.string.category_no_files_search_desc, catTitle)
                 } else if (hiddenFilesInCat.isNotEmpty()) {
-                    "Os arquivos desta categoria são ocultos. Toque em Exibir acima para vê-los."
+                    stringResource(R.string.category_no_files_hidden_desc)
                 } else {
-                    "Não há arquivos classificados em ${category.displayName} no armazenamento."
+                    stringResource(R.string.category_no_files_empty_desc, catTitle)
                 }
             )
         } else {

@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ import com.example.domain.model.CategorySummary
 import com.example.domain.model.DiskScanResult
 import com.example.domain.model.VolumeStorageInfo
 import com.example.domain.util.Formatters
+import com.example.domain.util.formatFolderCountsLocalized
 import com.example.ui.components.CategoryColorDot
 import com.example.ui.components.CategorySegmentedBar
 import com.example.ui.components.NeutralCard
@@ -168,11 +170,11 @@ fun DashboardScreen(
                     subtitle = stringResource(R.string.module_folders_subtitle),
                     metric = if (result != null) Formatters.formatBytes(result.rootFolder.totalSizeBytes) else "—",
                     secondary = if (result != null) {
-                        Formatters.formatFolderCounts(
+                        formatFolderCountsLocalized(
                             result.rootFolder.totalSubfolderCount,
                             result.rootFolder.totalFileCount
                         )
-                    } else "Aguardando varredura",
+                    } else stringResource(R.string.dashboard_waiting_scan),
                     onClick = { onOpenModule(MainTab.FOLDERS, null) }
                 ),
                 ModuleCardSpec(
@@ -183,8 +185,11 @@ fun DashboardScreen(
                     subtitle = stringResource(R.string.module_categories_subtitle),
                     metric = if (result != null) Formatters.formatBytes(result.rootFolder.totalSizeBytes) else "—",
                     secondary = if (result != null) {
-                        "${Formatters.formatInteger(result.allFiles.size)} arquivos em 7 grupos"
-                    } else "7 grupos por extensão",
+                        stringResource(
+                            R.string.module_categories_files_in_7,
+                            Formatters.formatInteger(result.allFiles.size)
+                        )
+                    } else stringResource(R.string.module_categories_7_groups),
                     onClick = { onOpenModule(MainTab.CATEGORIES, null) }
                 ),
                 ModuleCardSpec(
@@ -196,8 +201,8 @@ fun DashboardScreen(
                     metric = if (result != null) Formatters.formatBytes(top100Bytes) else "—",
                     secondary = if (result != null) {
                         val over50 = result.largestFilesSorted.count { it.sizeBytes >= 50L * 1024L * 1024L }
-                        "$over50 arquivos > 50 MB"
-                    } else "Top 100 / > 50 MB",
+                        stringResource(R.string.module_largest_over_50mb_count, over50)
+                    } else stringResource(R.string.module_largest_default_hint),
                     onClick = { onOpenModule(MainTab.TOOLS, ToolModule.LARGEST) }
                 ),
                 ModuleCardSpec(
@@ -209,8 +214,8 @@ fun DashboardScreen(
                     metric = if (result != null) Formatters.formatBytes(result.totalDuplicateRecoverableBytes) else "—",
                     secondary = if (result != null) {
                         val groups = result.duplicateGroups.size
-                        if (groups == 1) "1 grupo recuperável" else "$groups grupos recuperáveis"
-                    } else "Verificação em 3 etapas",
+                        pluralStringResource(R.plurals.count_duplicate_groups, groups, groups)
+                    } else stringResource(R.string.module_duplicates_3stage_hint),
                     onClick = { onOpenModule(MainTab.TOOLS, ToolModule.DUPLICATES) }
                 ),
                 ModuleCardSpec(
@@ -221,8 +226,8 @@ fun DashboardScreen(
                     subtitle = stringResource(R.string.module_recents_empty_subtitle),
                     metric = if (result != null) Formatters.formatBytes(recent7DaysBytes) else "—",
                     secondary = if (result != null) {
-                        "$emptyItemsCount itens vazios (7 dias)"
-                    } else "Últimos 7/30 dias e 0 B",
+                        stringResource(R.string.module_recents_empty_summary, emptyItemsCount)
+                    } else stringResource(R.string.module_recents_empty_hint),
                     onClick = { onOpenModule(MainTab.TOOLS, ToolModule.RECENTS_EMPTY) }
                 ),
                 ModuleCardSpec(
@@ -232,13 +237,13 @@ fun DashboardScreen(
                     title = stringResource(R.string.module_apps_title),
                     subtitle = stringResource(R.string.module_apps_subtitle),
                     metric = when {
-                        !uiState.hasUsageStatsPermission -> "Opcional"
-                        uiState.isLoadingApps -> "Calculando…"
+                        !uiState.hasUsageStatsPermission -> stringResource(R.string.module_apps_optional)
+                        uiState.isLoadingApps -> stringResource(R.string.module_apps_calculating)
                         else -> Formatters.formatBytes(totalAppBytes)
                     },
                     secondary = when {
-                        !uiState.hasUsageStatsPermission -> "Requer Acesso de Uso"
-                        else -> "${uiState.appStorageEntries.size} apps analisados"
+                        !uiState.hasUsageStatsPermission -> stringResource(R.string.module_apps_requires_usage)
+                        else -> stringResource(R.string.module_apps_analyzed_count, uiState.appStorageEntries.size)
                     },
                     onClick = { onOpenModule(MainTab.TOOLS, ToolModule.APPS) }
                 )
@@ -360,7 +365,7 @@ private fun StorageOverviewHeroCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "de ${Formatters.formatBytes(volume.totalBytes)}",
+                    text = stringResource(R.string.dashboard_of_total, Formatters.formatBytes(volume.totalBytes)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 3.dp)
@@ -467,7 +472,7 @@ private fun CategoryLegendGrid(
         categories.forEach { summary ->
             add(
                 LegendEntry(
-                    label = summary.category.displayName,
+                    label = stringResource(summary.category.labelRes),
                     bytes = summary.totalBytes,
                     color = categoryColor(summary.category)
                 )

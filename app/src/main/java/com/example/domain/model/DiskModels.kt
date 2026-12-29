@@ -1,15 +1,17 @@
 package com.example.domain.model
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import com.example.R
 
-enum class FileCategory(val displayName: String) {
-    IMAGES("Imagens"),
-    VIDEOS("Vídeos"),
-    AUDIO("Áudios"),
-    DOCUMENTS("Documentos"),
-    APKS("APKs"),
-    ARCHIVES("Compactados"),
-    OTHER("Outros");
+enum class FileCategory(@param:StringRes val labelRes: Int) {
+    IMAGES(R.string.category_images),
+    VIDEOS(R.string.category_videos),
+    AUDIO(R.string.category_audio),
+    DOCUMENTS(R.string.category_documents),
+    APKS(R.string.category_apks),
+    ARCHIVES(R.string.category_archives),
+    OTHER(R.string.category_other);
 
     companion object {
         private val imageExtensions = setOf(

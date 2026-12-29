@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -247,9 +248,17 @@ fun HiddenItemsNoticeBar(
                     modifier = Modifier.size(15.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                val itemWord = if (hiddenCount == 1) "item oculto" else "itens ocultos"
+                val hiddenCountText = pluralStringResource(
+                    R.plurals.count_hidden_items,
+                    hiddenCount,
+                    hiddenCount
+                )
                 Text(
-                    text = "$hiddenCount $itemWord (${Formatters.formatBytes(hiddenBytes)} no total)",
+                    text = stringResource(
+                        R.string.hidden_notice_format,
+                        hiddenCountText,
+                        Formatters.formatBytes(hiddenBytes)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -280,10 +289,10 @@ private fun viewModeIcon(mode: ViewMode): ImageVector {
 @Composable
 private fun viewModeShortLabel(mode: ViewMode): String {
     return when (mode) {
-        ViewMode.DETAILED_LIST -> "Detalhada"
-        ViewMode.COMPACT_LIST -> "Compacta"
-        ViewMode.GRID -> "Grade"
-        ViewMode.TREEMAP -> "Treemap"
+        ViewMode.DETAILED_LIST -> stringResource(R.string.view_mode_detailed_short)
+        ViewMode.COMPACT_LIST -> stringResource(R.string.view_mode_compact_short)
+        ViewMode.GRID -> stringResource(R.string.view_mode_grid)
+        ViewMode.TREEMAP -> stringResource(R.string.view_mode_treemap_short)
     }
 }
 

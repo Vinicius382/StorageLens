@@ -25,10 +25,14 @@ import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.outlined.Analytics
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -47,8 +51,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -61,6 +67,8 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.scanner.PermissionChecker
+import com.example.domain.util.AppLanguage
+import com.example.domain.util.AppLanguageManager
 import com.example.ui.components.ItemDetailsBottomSheet
 import com.example.ui.screens.CategoriesScreen
 import com.example.ui.screens.DashboardScreen
@@ -135,12 +143,13 @@ fun InspetorDeDiscoApp(
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     val copiedMessage = stringResource(R.string.snackbar_path_copied)
+    val clipboardLabel = stringResource(R.string.clipboard_label_item_path)
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshPermissionsOnResume()
     }
 
-    // Voltar para Início ao pressionar Back em abas secundárias (quando não há busca nem subnível ativo)
+    // Return to Dashboard on Back press from secondary tabs (when search and nested views are closed)
     BackHandler(
         enabled = uiState.hasStoragePermission &&
             !uiState.isGlobalSearchOpen &&
@@ -153,7 +162,7 @@ fun InspetorDeDiscoApp(
 
     fun copyPathToClipboard(path: String) {
         val clipboard = context.getSystemService(ClipboardManager::class.java)
-        clipboard?.setPrimaryClip(ClipData.newPlainText("Caminho do item", path))
+        clipboard?.setPrimaryClip(ClipData.newPlainText(clipboardLabel, path))
         viewModel.dismissInspectableItem()
         coroutineScope.launch {
             snackbarHostState.showSnackbar(copiedMessage)
@@ -207,6 +216,7 @@ fun InspetorDeDiscoApp(
                                     )
                                 }
                             }
+                            LanguageSwitcherAction()
                         },
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = MaterialTheme.colorScheme.background,
@@ -419,4 +429,84 @@ fun InspetorDeDiscoApp(
             onCopyPath = ::copyPathToClipboard
         )
     }
+}
+
+@Composable
+private fun LanguageSwitcherAction() {
+    val context = LocalContext.current
+    var menuExpanded by remember { mutableStateOf(false) }
+    val activeLanguage = remember(menuExpanded) {
+        AppLanguageManager.getCurrentLanguage(context)
+    }
+
+    Box {
+        IconButton(
+            onClick = { menuExpanded = true },
+            modifier = Modifier.testTag("language_switcher_button")
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Language,
+                contentDescription = stringResource(R.string.language_action),
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        DropdownMenu(
+            expanded = menuExpanded,
+            onDismissRequest = { menuExpanded = false }
+        ) {
+            LanguageOptionItem(
+                label = stringResource(R.string.language_system),
+                selected = activeLanguage == AppLanguage.SYSTEM,
+                testTag = "language_option_system",
+                onClick = {
+                    menuExpanded = false
+                    AppLanguageManager.setLanguage(context, AppLanguage.SYSTEM)
+                }
+            )
+            LanguageOptionItem(
+                label = stringResource(R.string.language_pt_br),
+                selected = activeLanguage == AppLanguage.PORTUGUESE,
+                testTag = "language_option_pt_br",
+                onClick = {
+                    menuExpanded = false
+                    AppLanguageManager.setLanguage(context, AppLanguage.PORTUGUESE)
+                }
+            )
+            LanguageOptionItem(
+                label = stringResource(R.string.language_en),
+                selected = activeLanguage == AppLanguage.ENGLISH,
+                testTag = "language_option_en",
+                onClick = {
+                    menuExpanded = false
+                    AppLanguageManager.setLanguage(context, AppLanguage.ENGLISH)
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguageOptionItem(
+    label: String,
+    selected: Boolean,
+    testTag: String,
+    onClick: () -> Unit
+) {
+    DropdownMenuItem(
+        text = { Text(text = label) },
+        trailingIcon = if (selected) {
+            {
+                Icon(
+                    imageVector = Icons.Outlined.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        } else {
+            null
+        },
+        onClick = onClick,
+        modifier = Modifier.testTag(testTag)
+    )
 }

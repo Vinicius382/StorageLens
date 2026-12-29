@@ -32,6 +32,7 @@ import com.example.data.media.RamThumbnailCache
 import com.example.domain.model.FileEntry
 import com.example.domain.model.FolderNode
 import com.example.domain.util.Formatters
+import com.example.domain.util.formatFolderCountsLocalized
 import com.example.ui.theme.LocalCategoryPalette
 import com.example.ui.theme.MonoMetricMediumStyle
 import com.example.ui.theme.MonoMetricSmallStyle
@@ -126,7 +127,7 @@ fun CompactFileRow(
     ) {
         Icon(
             imageVector = categoryIcon(entry.category),
-            contentDescription = entry.category.displayName,
+            contentDescription = stringResource(entry.category.labelRes),
             tint = catColor,
             modifier = Modifier.size(19.dp)
         )
@@ -206,7 +207,7 @@ fun FolderGridCard(
             )
 
             Text(
-                text = Formatters.formatFolderCounts(folder.totalSubfolderCount, folder.totalFileCount),
+                text = formatFolderCountsLocalized(folder.totalSubfolderCount, folder.totalFileCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
